@@ -75,7 +75,7 @@ function Calculator({ onStartSaving }) {
           <span className="big" aria-hidden="true">{gbp(bill)}<span className="per"> / mo</span></span>
         </div>
         <input
-          className="calc-slider" type="range" min={MIN} max={MAX} step={5} value={bill}
+          className="calc-slider" type="range" autoComplete="off" min={MIN} max={MAX} step={5} value={bill}
           onChange={(e) => setBill(Number(e.target.value))}
           style={{ background: `linear-gradient(90deg, var(--lii-warm-orange) ${pct}%, var(--lii-cool-mist) ${pct}%)` }}
           aria-label="Your average monthly heating bill in pounds"
@@ -233,17 +233,17 @@ function LeadForm({ onNav, compact = false, title, sub, presetType = "", ageHelp
       )}
 
       <div className="lf-row">
-        <div className="lf-field"><label>First name <span className="req">*</span></label><input className="lii-input" placeholder="Jane" required value={firstName} onChange={(e) => setFirstName(e.target.value)} /></div>
-        <div className="lf-field"><label>Last name <span className="req">*</span></label><input className="lii-input" placeholder="Smith" required value={lastName} onChange={(e) => setLastName(e.target.value)} /></div>
+        <div className="lf-field"><label>First name <span className="req">*</span></label><input className="lii-input" autoComplete="given-name" placeholder="Jane" required value={firstName} onChange={(e) => setFirstName(e.target.value)} /></div>
+        <div className="lf-field"><label>Last name <span className="req">*</span></label><input className="lii-input" autoComplete="family-name" placeholder="Smith" required value={lastName} onChange={(e) => setLastName(e.target.value)} /></div>
       </div>
       <div className="lf-row">
-        <div className="lf-field"><label>Phone <span className="req">*</span></label><input className="lii-input" type="tel" placeholder="07700 900123" required value={phone} onChange={(e) => setPhone(e.target.value)} /></div>
-        <div className="lf-field"><label>Postcode <span className="req">*</span></label><input className="lii-input" placeholder="e.g. M1 4WP" required value={postcode} onChange={(e) => setPostcode(e.target.value)} /></div>
+        <div className="lf-field"><label>Phone <span className="req">*</span></label><input className="lii-input" type="tel" autoComplete="tel" placeholder="07700 900123" required value={phone} onChange={(e) => setPhone(e.target.value)} /></div>
+        <div className="lf-field"><label>Postcode <span className="req">*</span></label><input className="lii-input" autoComplete="postal-code" placeholder="e.g. M1 4WP" required value={postcode} onChange={(e) => setPostcode(e.target.value)} /></div>
       </div>
-      <div className="lf-field"><label>Email <span className="req">*</span></label><input className="lii-input" type="email" placeholder="jane@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+      <div className="lf-field"><label>Email <span className="req">*</span></label><input className="lii-input" type="email" autoComplete="email" placeholder="jane@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
       <div className="lf-field">
         <label>What are you interested in? <span className="req">*</span></label>
-        <select aria-label="What are you interested in?" className="lii-input" value={type} onChange={(e) => { setType(e.target.value); }} required>
+        <select aria-label="What are you interested in?" className="lii-input" autoComplete="off" value={type} onChange={(e) => { setType(e.target.value); }} required>
           <option value="" disabled>Choose a service…</option>
           {serviceOptions.map((t) => <option key={t} value={t}>{t}</option>)}
         </select>
@@ -262,7 +262,7 @@ function LeadForm({ onNav, compact = false, title, sub, presetType = "", ageHelp
           </div>
         </details>
       )}
-      <div className="lf-field"><label>Your message <span className="req">*</span></label><input className="lii-input" placeholder="Tell us about your loft and what you'd like done (no need to repeat your phone number)" required value={message} onChange={(e) => { const v = e.target.value; setMessage(v); e.target.setCustomValidity(v.trim() && !/[a-zA-Z]{2,}/.test(v) ? "Please tell us a little about your project — there's no need to add your phone number here." : ""); }} /></div>
+      <div className="lf-field"><label>Your message <span className="req">*</span></label><input className="lii-input" autoComplete="off" placeholder="Tell us about your loft and what you'd like done (no need to repeat your phone number)" required value={message} onChange={(e) => { const v = e.target.value; setMessage(v); e.target.setCustomValidity(v.trim() && !/[a-zA-Z]{2,}/.test(v) ? "Please tell us a little about your project — there's no need to add your phone number here." : ""); }} /></div>
 
       <Button variant="primary" size="lg" block type="submit" rightIcon={<Ic.Arrow size={18} />} style={submitting ? { opacity: 0.7 } : {}}>
         {submitting ? "Sending…" : "Get my free quote"}
